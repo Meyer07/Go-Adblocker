@@ -1,18 +1,17 @@
 package main
 
 import (
-	"log"
-	"net/http"
+    "log"
+    "net/http"
 )
 
-const port =":8080"
+const PORT = ":8080"
 
-func main()
-{
-	bl:=loadblocklist(blocklists/easylist.txt)
+func main() {
+    bl := LoadBlocklist("blocklist/easylist.txt")
 
-	proxy:=&ProxyHandler{blocklist:bl}
+    proxy := &ProxyHandler{blocklist: bl}
 
-	log.printf("Starting proxy on %s\n", PORT)
-	log.Fatal(http.ListenAndServe(PORT, proxy))
+    log.Printf("Starting proxy on %s\n", PORT)
+    log.Fatal(http.ListenAndServe(PORT, proxy))
 }
